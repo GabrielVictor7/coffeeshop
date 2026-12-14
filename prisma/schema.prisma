@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Cliente {
+  id        String   @id @default(cuid())
+  nome      String
+  telefone  String   @unique
+  criadoEm  DateTime @default(now())
+  pedidos   Pedido[]
+  sacolas   Sacola[]
+}
+
+model Produto {
+  id         String       @id @default(cuid())
+  nome       String
+  descricao  String?
+  preco      Decimal
+  categoria  String
+  ativo      Boolean      @default(true)
+  criadoEm   DateTime     @default(now())
+  itensSacola ItemSacola[]
+  itensPedido ItemPedido[]
+}
+
+model Sacola {
+  id        String       @id @default(cuid())
+  clienteId String
+  status    String       @default("ABERTA")
+  criadoEm  DateTime     @default(now())
+  atualizadoEm DateTime  @updatedAt
+  cliente   Cliente      @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  itens     ItemSacola[]
+
+  @@index([clienteId, status])
+}
+
+model ItemSacola {
+  id         String   @id @default(cuid())
+  sacolaId   String
+  produtoId  String
+  quantidade Int
+  criadoEm   DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+  sacola     Sacola   @relation(fields: [sacolaId], references: [id], onDelete: Cascade)
+  produto    Produto  @relation(fields: [produtoId], references: [id])
+
+  @@unique([sacolaId, produtoId])
+  @@index([sacolaId])
+}
+
+model Pedido {
+  id             String       @id @default(cuid())
+  clienteId      String
+  total          Decimal
+  status         String       @default("RECEBIDO")
+  formaPagamento String?
+  criadoEm       DateTime     @default(now())
+  cliente        Cliente      @relation(fields: [clienteId], references: [id])
+  itens          ItemPedido[]
+
+  @@index([clienteId])
+  @@index([criadoEm])
+}
+
+model ItemPedido {
+  id            String  @id @default(cuid())
+  pedidoId      String
+  produtoId     String
+  quantidade    Int
+  precoUnitario Decimal
+  pedido        Pedido  @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  produto       Produto @relation(fields: [produtoId], references: [id])
+
+  @@index([pedidoId])
+}
