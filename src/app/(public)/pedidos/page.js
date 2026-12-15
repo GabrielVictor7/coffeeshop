@@ -67,7 +67,11 @@ export default async function PedidosPage({ searchParams }) {
             <tbody>
               {pedidos.map((pedido) => (
                 <tr key={pedido.id} className="border-b border-coffee-100 last:border-0">
-                  <td className="px-4 py-3 font-medium text-coffee-900">#{pedido.id.slice(-6).toUpperCase()}</td>
+                  <td className="px-4 py-3 font-medium text-coffee-900">
+                    <Link href={`/pedidos/${pedido.id}`} className="underline-offset-2 hover:underline">
+                      #{pedido.id.slice(-6).toUpperCase()}
+                    </Link>
+                  </td>
                   <td className="px-4 py-3 text-coffee-700">{new Date(pedido.criadoEm).toLocaleString("pt-BR")}</td>
                   <td className="px-4 py-3 text-coffee-700">{pedido._count.itens}</td>
                   <td className="px-4 py-3 text-coffee-700">{formatPrice(Number(pedido.total))}</td>
