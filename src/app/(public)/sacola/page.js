@@ -18,7 +18,8 @@ const erros = {
   vazia: "Sua sacola está vazia.",
   quantidade: "Quantidade inválida.",
   acao: "Não foi possível atualizar a sacola.",
-  finalizacao: "A finalização do pedido será habilitada na próxima etapa.",
+  indisponivel: "Remova os produtos indisponíveis antes de finalizar.",
+  finalizacao: "Não foi possível finalizar a compra.",
 };
 
 export default async function SacolaPage({ searchParams }) {

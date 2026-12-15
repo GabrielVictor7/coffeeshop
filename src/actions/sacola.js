@@ -100,15 +100,60 @@ export async function removerItemSacola(formData) {
 
 export async function finalizarSacola() {
   const cliente = requireCliente();
+
   const sacola = await prisma.sacola.findFirst({
     where: { clienteId: cliente.id, status: "ABERTA" },
-    include: { itens: true },
+    include: { itens: { include: { produto: true } } },
   });
 
   if (!sacola || sacola.itens.length === 0) {
     redirect("/sacola?erro=vazia");
   }
 
-  // Implementação completa da criação do pedido será feita na issue #5.
-  redirect("/sacola?erro=finalizacao");
+  const possuiIndisponivel = sacola.itens.some((item) => !item.produto?.ativo);
+  if (possuiIndisponivel) {
+    redirect("/sacola?erro=indisponivel");
+  }
+
+  const total = sacola.itens.reduce(
+    (acc, item) => acc + Number(item.produto.preco) * item.quantidade,
+    0
+  );
+
+  let pedidoId;
+  try {
+    const pedido = await prisma.$transaction(async (tx) => {
+      const criado = await tx.pedido.create({
+        data: {
+          clienteId: cliente.id,
+          total: total.toFixed(2),
+          status: "RECEBIDO",
+          itens: {
+            create: sacola.itens.map((item) => ({
+              produtoId: item.produtoId,
+              quantidade: item.quantidade,
+              precoUnitario: Number(item.produto.preco).toFixed(2),
+            })),
+          },
+        },
+      });
+
+      await tx.sacola.update({
+        where: { id: sacola.id },
+        data: { status: "FINALIZADA" },
+      });
+
+      await tx.itemSacola.deleteMany({ where: { sacolaId: sacola.id } });
+
+      return criado;
+    });
+    pedidoId = pedido.id;
+  } catch {
+    redirect("/sacola?erro=acao");
+  }
+
+  revalidatePath("/sacola");
+  revalidatePath("/pedidos");
+  revalidatePath("/admin/pedidos");
+  redirect(`/pedidos?ok=criado&pedido=${pedidoId}`);
 }
