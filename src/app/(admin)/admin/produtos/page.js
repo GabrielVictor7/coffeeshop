@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/format";
 import { excluirOuDesativarProduto, alternarAtivoProduto } from "@/actions/produtos";
+import { ActionSubmitButton } from "@/components/ui/action-submit-button";
 
 const mensagens = {
   criado: "Produto criado com sucesso.",
@@ -73,15 +74,15 @@ export default async function AdminProdutosPage({ searchParams }) {
                     <Link href={`/admin/produtos/${p.id}/editar`} className="text-coffee-700 underline-offset-2 hover:underline">Editar</Link>
                     <form action={alternarAtivoProduto}>
                       <input type="hidden" name="id" value={p.id} />
-                      <button type="submit" className="text-coffee-700 underline-offset-2 hover:underline">
+                      <ActionSubmitButton pendingText="..." className="text-coffee-700 underline-offset-2 hover:underline disabled:opacity-60">
                         {p.ativo ? "Desativar" : "Ativar"}
-                      </button>
+                      </ActionSubmitButton>
                     </form>
                     <form action={excluirOuDesativarProduto}>
                       <input type="hidden" name="id" value={p.id} />
-                      <button type="submit" className="text-red-700 underline-offset-2 hover:underline">
+                      <ActionSubmitButton pendingText="..." className="text-red-700 underline-offset-2 hover:underline disabled:opacity-60">
                         Excluir
-                      </button>
+                      </ActionSubmitButton>
                     </form>
                   </div>
                 </td>

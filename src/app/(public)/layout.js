@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getClienteSession } from "@/lib/session";
 
+export const dynamic = "force-dynamic";
+
 export default function PublicLayout({ children }) {
   const cliente = getClienteSession();
 

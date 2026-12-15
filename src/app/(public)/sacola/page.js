@@ -7,6 +7,7 @@ import {
   removerItemSacola,
   finalizarSacola,
 } from "@/actions/sacola";
+import { ActionSubmitButton } from "@/components/ui/action-submit-button";
 
 const mensagens = {
   adicionado: "Produto adicionado à sacola.",
@@ -100,13 +101,13 @@ export default async function SacolaPage({ searchParams }) {
                           <form action={atualizarQuantidadeItemSacola}>
                             <input type="hidden" name="itemId" value={item.id} />
                             <input type="hidden" name="quantidade" value={Math.max(1, item.quantidade - 1)} />
-                            <button type="submit" className="rounded border border-coffee-300 px-2 py-1 text-coffee-800 hover:bg-coffee-50" aria-label="Diminuir quantidade">-</button>
+                            <ActionSubmitButton pendingText="..." className="rounded border border-coffee-300 px-2 py-1 text-coffee-800 hover:bg-coffee-50 disabled:opacity-60" aria-label="Diminuir quantidade">-</ActionSubmitButton>
                           </form>
                           <span className="min-w-6 text-center text-coffee-900">{item.quantidade}</span>
                           <form action={atualizarQuantidadeItemSacola}>
                             <input type="hidden" name="itemId" value={item.id} />
                             <input type="hidden" name="quantidade" value={item.quantidade + 1} />
-                            <button type="submit" className="rounded border border-coffee-300 px-2 py-1 text-coffee-800 hover:bg-coffee-50" aria-label="Aumentar quantidade">+</button>
+                            <ActionSubmitButton pendingText="..." className="rounded border border-coffee-300 px-2 py-1 text-coffee-800 hover:bg-coffee-50 disabled:opacity-60" aria-label="Aumentar quantidade">+</ActionSubmitButton>
                           </form>
                         </div>
                       </td>
@@ -114,7 +115,7 @@ export default async function SacolaPage({ searchParams }) {
                       <td className="px-4 py-3">
                         <form action={removerItemSacola}>
                           <input type="hidden" name="itemId" value={item.id} />
-                          <button type="submit" className="text-red-700 underline-offset-2 hover:underline">Remover</button>
+                          <ActionSubmitButton pendingText="Removendo..." className="text-red-700 underline-offset-2 hover:underline disabled:opacity-60">Remover</ActionSubmitButton>
                         </form>
                       </td>
                     </tr>
@@ -134,9 +135,9 @@ export default async function SacolaPage({ searchParams }) {
                 Continuar comprando
               </Link>
               <form action={finalizarSacola}>
-                <button type="submit" className="rounded-md bg-coffee-700 px-4 py-2 text-sm font-medium text-white hover:bg-coffee-800">
+                <ActionSubmitButton pendingText="Finalizando..." className="rounded-md bg-coffee-700 px-4 py-2 text-sm font-medium text-white hover:bg-coffee-800 disabled:cursor-not-allowed disabled:opacity-60">
                   Finalizar compra
-                </button>
+                </ActionSubmitButton>
               </form>
             </div>
           </div>

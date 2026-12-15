@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/format";
 import { atualizarStatusPedido, cancelarPedido } from "@/actions/pedidos";
+import { ActionSubmitButton } from "@/components/ui/action-submit-button";
 
 const statusLabel = {
   RECEBIDO: "Recebido",
@@ -74,7 +75,7 @@ export default async function AdminPedidosPage({ searchParams }) {
                         <option key={value} value={value}>{label}</option>
                       ))}
                     </select>
-                    <button type="submit" className="text-xs text-coffee-700 underline-offset-2 hover:underline">Salvar</button>
+                    <ActionSubmitButton pendingText="..." className="text-xs text-coffee-700 underline-offset-2 hover:underline disabled:opacity-60">Salvar</ActionSubmitButton>
                   </form>
                 </td>
                 <td className="px-4 py-3">
@@ -83,7 +84,7 @@ export default async function AdminPedidosPage({ searchParams }) {
                     {p.status !== "CANCELADO" && (
                       <form action={cancelarPedido}>
                         <input type="hidden" name="id" value={p.id} />
-                        <button type="submit" className="text-red-700 underline-offset-2 hover:underline">Cancelar</button>
+                        <ActionSubmitButton pendingText="..." className="text-red-700 underline-offset-2 hover:underline disabled:opacity-60">Cancelar</ActionSubmitButton>
                       </form>
                     )}
                   </div>

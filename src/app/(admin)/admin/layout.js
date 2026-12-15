@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export default function AdminLayout({ children }) {
   return (
     <div className="min-h-screen bg-coffee-50">

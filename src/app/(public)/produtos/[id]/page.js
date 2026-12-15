@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { formatPrice } from "@/lib/format";
 import { getClienteSession } from "@/lib/session";
 import { adicionarProdutoSacola } from "@/actions/sacola";
+import { ActionSubmitButton } from "@/components/ui/action-submit-button";
 
 export default async function ProdutoPublicPage({ params, searchParams }) {
   const produto = await prisma.produto.findUnique({ where: { id: params.id } });
@@ -34,12 +35,12 @@ export default async function ProdutoPublicPage({ params, searchParams }) {
         ) : cliente ? (
           <form action={adicionarProdutoSacola} className="mt-6">
             <input type="hidden" name="produtoId" value={produto.id} />
-            <button
-              type="submit"
-              className="rounded-md bg-coffee-700 px-4 py-2 text-sm font-medium text-white hover:bg-coffee-800"
+            <ActionSubmitButton
+              pendingText="Adicionando..."
+              className="rounded-md bg-coffee-700 px-4 py-2 text-sm font-medium text-white hover:bg-coffee-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               Adicionar à sacola
-            </button>
+            </ActionSubmitButton>
           </form>
         ) : (
           <div className="mt-6 space-y-2">

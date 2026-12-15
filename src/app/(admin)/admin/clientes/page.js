@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { excluirCliente } from "@/actions/clientes";
+import { ActionSubmitButton } from "@/components/ui/action-submit-button";
 
 const mensagens = {
   criado: "Cliente criado com sucesso.",
@@ -61,7 +62,7 @@ export default async function AdminClientesPage({ searchParams }) {
                     <Link href={`/admin/clientes/${c.id}/editar`} className="text-coffee-700 underline-offset-2 hover:underline">Editar</Link>
                     <form action={excluirCliente}>
                       <input type="hidden" name="id" value={c.id} />
-                      <button type="submit" className="text-red-700 underline-offset-2 hover:underline">Excluir</button>
+                      <ActionSubmitButton pendingText="..." className="text-red-700 underline-offset-2 hover:underline disabled:opacity-60">Excluir</ActionSubmitButton>
                     </form>
                   </div>
                 </td>
