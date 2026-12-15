@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getClienteSession } from "@/lib/session";
+import { sairCliente } from "@/actions/clientes";
 import { MobileNav } from "@/components/ui/mobile-nav";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { IconShoppingBag, IconSearch, IconUser } from "@/components/ui/icons";
@@ -42,9 +43,22 @@ export default async function PublicLayout({ children }) {
           <div className="flex items-center gap-4">
             <MobileNav links={navLinks}>
               <div className="flex flex-col gap-2">
-                <Link href={cliente ? "/pedidos" : "/login"} className="px-2 py-2 text-sm text-coffee-800">
-                  {cliente ? `Olá, ${cliente.nome}` : "Entrar"}
-                </Link>
+                {cliente ? (
+                  <>
+                    <Link href="/pedidos" className="px-2 py-2 text-sm text-coffee-800">
+                      Olá, {cliente.nome}
+                    </Link>
+                    <form action={sairCliente}>
+                      <button type="submit" className="px-2 py-2 text-left text-sm text-coffee-700 transition hover:text-coffee-900">
+                        Sair
+                      </button>
+                    </form>
+                  </>
+                ) : (
+                  <Link href="/login" className="px-2 py-2 text-sm text-coffee-800">
+                    Entrar
+                  </Link>
+                )}
               </div>
             </MobileNav>
             <Link href="/" className="group flex flex-col leading-none">
@@ -73,17 +87,38 @@ export default async function PublicLayout({ children }) {
             >
               <IconSearch className="h-5 w-5" />
             </Link>
+            {cliente ? (
+              <div className="hidden items-center sm:flex">
+                <Link
+                  href="/pedidos"
+                  aria-label="Minha conta"
+                  className="inline-flex h-10 items-center gap-2 rounded-sm px-3 text-sm text-coffee-800 transition hover:bg-coffee-100"
+                >
+                  <IconUser className="h-5 w-5" />
+                  <span className="max-w-[120px] truncate">{cliente.nome.split(" ")[0]}</span>
+                </Link>
+                <form action={sairCliente}>
+                  <button
+                    type="submit"
+                    className="inline-flex h-10 items-center rounded-sm px-2 text-sm text-coffee-600 transition hover:bg-coffee-100 hover:text-coffee-900"
+                  >
+                    Sair
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                aria-label="Entrar"
+                className="hidden h-10 items-center gap-2 rounded-sm px-3 text-sm text-coffee-800 transition hover:bg-coffee-100 sm:inline-flex"
+              >
+                <IconUser className="h-5 w-5" />
+                <span>Entrar</span>
+              </Link>
+            )}
             <Link
               href={cliente ? "/pedidos" : "/login"}
               aria-label={cliente ? "Minha conta" : "Entrar"}
-              className="hidden h-10 items-center gap-2 rounded-sm px-3 text-sm text-coffee-800 transition hover:bg-coffee-100 sm:inline-flex"
-            >
-              <IconUser className="h-5 w-5" />
-              <span className="max-w-[120px] truncate">{cliente ? cliente.nome.split(" ")[0] : "Entrar"}</span>
-            </Link>
-            <Link
-              href={cliente ? "/login" : "/login"}
-              aria-label="Conta"
               className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-coffee-800 transition hover:bg-coffee-100 sm:hidden"
             >
               <IconUser className="h-5 w-5" />
